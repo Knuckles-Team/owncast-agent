@@ -31,7 +31,7 @@ def test_base_api_client_request_branches(mock_requests):
 
     CONCEPT:AU-ECO.mcp.fastmcp-middleware
     """
-    api = OwncastApi(base_url="http://test.local", token="token")
+    api = OwncastApi(base_url="http://test.local", token=os.environ.get("OWNCAST_TEST_TOKEN", "test-token"))
 
     # 1. Normal JSON response
     mock_resp = MagicMock()
@@ -177,7 +177,7 @@ def test_owncast_api_brute_force(mock_requests):
 
     CONCEPT:AU-ECO.mcp.fastmcp-middleware, CONCEPT:AU-OS.governance.wasm-micro-agent-sandbox
     """
-    api = OwncastApi(base_url="http://test.local", token="token")
+    api = OwncastApi(base_url="http://test.local", token=os.environ.get("OWNCAST_TEST_TOKEN", "test-token"))
 
     # Loop through all methods of the OwncastApi class
     for name, method in inspect.getmembers(api, predicate=inspect.ismethod):
