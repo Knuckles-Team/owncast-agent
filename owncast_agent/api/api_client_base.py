@@ -13,6 +13,9 @@ class BaseApiClient:
             "Content-Type": "application/json",
         }
 
+    def __repr__(self) -> str:  # noqa: D105
+        return f"<{self.__class__.__name__} base_url={self.base_url!r}>"
+
     def _request(
         self,
         method: str,
@@ -28,6 +31,7 @@ class BaseApiClient:
                 headers=self.headers,
                 json=data,
                 params=params,
+                timeout=30,
             )
             if response.status_code == 401:
                 raise AuthError("Owncast authentication was rejected")
