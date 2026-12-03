@@ -146,6 +146,22 @@ CONTRACTS = (
         ),
     ),
     ToolUseContract(
+        "owncast-inspect-stream-history",
+        (
+            ToolStep(
+                "owncast_get_stream_history",
+                params=(),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "ACCESS_DENIED", "the credential lacks access to the operation"
+                    ),
+                    Refusal("NOT_FOUND", "the requested record does not exist"),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
         "owncast-inspect-hardware",
         (
             ToolStep(
@@ -1814,6 +1830,15 @@ LINKS = (
         skills=("owncast-stream-health",),
     ),
     SurfaceLink(
+        "owncast-inspect-stream-history",
+        tools=("owncast_get_stream_history",),
+        prompts=(
+            "owncast-stream-operator",
+            "streaming_specialist",
+        ),
+        skills=("owncast-stream-health",),
+    ),
+    SurfaceLink(
         "owncast-inspect-hardware",
         tools=("owncast_get_hardware_stats",),
         prompts=(
@@ -2245,6 +2270,7 @@ ROLES = (
         "stream operator",
         tasks=(
             "owncast-inspect-hardware",
+            "owncast-inspect-stream-history",
             "owncast-inspect-viewers",
             "owncast-manage-broadcast",
             "owncast-manage-diagnostics",

@@ -51,6 +51,10 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 
 1. `owncast_get_hardware_stats` (no parameters) - Get hardware stats.
 
+### `owncast-inspect-stream-history`
+
+1. `owncast_get_stream_history` (no parameters) - List each past broadcast with its start, end and peak viewers.
+
 ### `owncast-manage-diagnostics`
 
 1. `owncast_get_logs` (no parameters) - Get logs.

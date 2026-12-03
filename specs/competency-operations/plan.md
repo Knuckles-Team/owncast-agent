@@ -26,7 +26,7 @@ This plan states how `owncast-agent` delivers the rows of `CONN-OWNCAST-AGENT-CO
 ## Project Structure
 
 - `owncast_agent/mcp_server.py` (existing)
-- `tests/test_stream_history.py` (new, planned)
+- `tests/test_stream_history.py` (new)
 
 ## Phase 0: Research
 

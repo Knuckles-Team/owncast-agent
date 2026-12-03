@@ -104,6 +104,7 @@ This table is auto-generated from the live server — do not edit by hand.
 | `owncast_get_prometheus_api` | `OWNCAST_APITOOL` | Endpoint to interface with Prometheus |
 | `owncast_get_server_config` | `OWNCAST_APITOOL` | Get the current server config |
 | `owncast_get_status` | `OWNCAST_APITOOL` | Get the status of the server |
+| `owncast_get_stream_history` | `OWNCAST_APITOOL` | List each past broadcast with its start, end and peak viewers |
 | `owncast_get_user_details` | `OWNCAST_APITOOL` | Get a user's details |
 | `owncast_get_video_playback_metrics` | `OWNCAST_APITOOL` | Get video playback metrics |
 | `owncast_get_video_stream_output_variants` | `OWNCAST_APITOOL` | Get a list of video variants available |

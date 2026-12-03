@@ -1,6 +1,11 @@
 from typing import Any
 
+import logging
+
 from owncast_agent.api.api_client_base import BaseApiClient
+from owncast_agent.stream_sessions import StreamSessions
+
+logger = logging.getLogger("owncast_agent.sessions")
 
 
 class OwncastApi(BaseApiClient):
@@ -8,7 +13,23 @@ class OwncastApi(BaseApiClient):
         self,
     ) -> dict[str, Any]:
         """Get the status of the server"""
-        return self._request("GET", "/status", params=None, data=None)
+        status = self._request("GET", "/status", params=None, data=None)
+        self._record_session(status)
+        return status
+
+    def _record_session(self, status: dict[str, Any]) -> None:
+        try:
+            StreamSessions(self.base_url).observe(status)
+        except (OSError, ValueError) as error:
+            logger.warning("Broadcast session not recorded (%s)", type(error).__name__)
+
+    def get_stream_history(
+        self,
+    ) -> dict[str, Any]:
+        """List each past broadcast with its start, end and peak viewers"""
+        self.get_status()
+        sessions = StreamSessions(self.base_url).history()
+        return {"count": len(sessions), "sessions": sessions}
 
     def ping(
         self,

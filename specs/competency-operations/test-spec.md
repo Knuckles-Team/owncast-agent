@@ -4,7 +4,7 @@ Governing spec: [spec.md](spec.md).
 
 | Test ID | Requirement | Proving test | Expected observation |
 |---|---|---|---|
-| T-001 | `CONN-OWNCAST-AGENT-COMPETENCY-OPERATIONS-R001` | `tests/test_stream_history.py::test_stream_history_returns_documented_fields` (planned) | The operation returns the documented fields. |
+| T-001 | `CONN-OWNCAST-AGENT-COMPETENCY-OPERATIONS-R001` | `tests/test_stream_history.py::test_stream_history_returns_documented_fields` | The operation returns the documented fields. |
 
 ## Negative and boundary cases
 
