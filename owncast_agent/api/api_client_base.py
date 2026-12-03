@@ -14,12 +14,7 @@ class BaseApiClient:
         }
 
     def __repr__(self) -> str:  # noqa: D105
-        cred = (
-            f", token={self.token[:6]}****{self.token[-4:]}"
-            if self.token and len(self.token) > 10
-            else ""
-        )
-        return f"<{self.__class__.__name__} base_url={self.base_url!r}{cred}>"
+        return f"<{self.__class__.__name__} base_url={self.base_url!r}>"
 
     def _request(
         self,
