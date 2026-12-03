@@ -41,7 +41,11 @@ class _FakeTransport:
     async def submit(self, request: SourceIngestionRequest) -> Any:
         for record in request.records:
             _payload = getattr(record, "payload", {}) or {}
-            _url = _payload.get("url") or _payload.get("uri") or _payload.get("externalUrl")
+            _url = (
+                _payload.get("url")
+                or _payload.get("uri")
+                or _payload.get("externalUrl")
+            )
             if _url:
                 _v = str(_url)
                 assert _v not in (
