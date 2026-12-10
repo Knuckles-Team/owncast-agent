@@ -13,6 +13,7 @@ No local spec owns connector operations that competency questions need. This spe
 ## Delivery mapping
 
 Component: owncast-agent connector
+Part: conn.media.owncast-agent — owncast-agent
 
 Code: ../../owncast_agent/__init__.py
 

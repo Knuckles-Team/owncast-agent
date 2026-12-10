@@ -9,6 +9,7 @@ The `owncast-mcp` server serves its packaged skills, prompts and ontology to any
 ## Delivery mapping
 
 Component: owncast-agent connector
+Part: conn.media.owncast-agent — owncast-agent
 
 Code: ../../owncast_agent/__init__.py
 

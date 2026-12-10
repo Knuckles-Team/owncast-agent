@@ -9,6 +9,7 @@ The engine and arbora list a connector's tools and ingest under its fleet name. 
 ## Delivery mapping
 
 Component: owncast-agent connector
+Part: conn.media.owncast-agent — owncast-agent
 
 Code: ../../owncast_agent/__init__.py
 
