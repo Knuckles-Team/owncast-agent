@@ -8,3 +8,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T002 [US1] CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R002 One typed tool per operation.
 - [x] T003 [US1] CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R003 Pack extends only the core ontology.
 - [x] T004 [US1] CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R004 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [ ] T005 [US1] CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R005.1 Regenerate the client and the served surface from the pinned owncast openapi.yaml so the 19 unbound operations are served; bound test `tests/test_surface_contracts.py::test_every_unbound_operation_is_served` (planned).
+- [ ] T006 [US1] CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R005.2 Regenerate the client and the served surface from the pinned owncast openapi.yaml so the 4 method-mismatched bindings match the spec's methods; bound test `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned).
