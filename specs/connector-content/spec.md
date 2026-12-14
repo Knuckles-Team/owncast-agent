@@ -55,3 +55,40 @@ The fleet operator and the engine rely on this behaviour of `owncast-agent`: `py
 |---|---|---|---|---|
 | FR-001 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R003` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+
+## Cross-connector use cases
+
+The broadcast classes join with the classes other fleet connectors serve through the shared media key of the media-library-link contract. Each competency question joins this connector's classes with the classes served by at least two other fleet connectors.
+
+### CQ-1 Which broadcasts are already in a media library?
+
+- Join keys: the media key: the SHA-256 of the kind, the folded title and the start year
+- OWL: MediaItem hasLinkKey LinkKey; hasLinkKey is a sub-property of core:sameMediaItem
+- SHACL: every broadcast with a title and a start year has exactly one media key
+- UQL: SELECT ?r ?m WHERE { ?r a core:MediaItem ; core:sameMediaItem ?m . ?m a core:MediaItem }
+
+The join properties the ontology declares for this question:
+
+- `:hasLinkKey` joins `:MediaItem` onto the key class `:LinkKey`, a subclass of the declared core class `core:Concept`.
+
+### CQ-2 Which broadcasts were also downloaded or archived by another connector?
+
+- Join keys: the media key shared by the recording and the downloaded artifact
+- OWL: MediaItem hasLinkKey LinkKey; two items on the same key are core:sameMediaItem
+- SHACL: a broadcast names its title and its start year before it takes a key
+- UQL: SELECT ?r ?a WHERE { ?r a core:MediaItem ; core:sameMediaItem ?a . FILTER(?r != ?a) }
+
+The join properties the ontology declares for this question:
+
+- `:hasLinkKey` joins `:MediaItem` onto the key class `:LinkKey`, a subclass of the declared core class `core:Concept`.
+
+### CQ-3 Which broadcasts are also held by more than one library?
+
+- Join keys: the media key shared by every connector that serves the item
+- OWL: MediaItem hasLinkKey LinkKey; the derived core:sameMediaItem is symmetric
+- SHACL: a refused key leaves the recording and its other edges in the batch
+- UQL: SELECT ?m ?x WHERE { ?m core:sameMediaItem ?x . FILTER(?m != ?x) }
+
+The join properties the ontology declares for this question:
+
+- `:hasLinkKey` joins `:MediaItem` onto the key class `:LinkKey`, a subclass of the declared core class `core:Concept`.
