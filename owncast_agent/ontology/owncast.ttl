@@ -98,3 +98,16 @@
 # ontology-codemod R3
 
 <https://knuckles-team.github.io/ontology/connector/owncast#Stream> rdfs:subClassOf <https://knuckles-team.github.io/ontology/core#Event> .
+
+:LinkKey a owl:Class ;
+    rdfs:label "link key" ;
+    rdfs:comment "The shared key node of a cross-connector join; two records that reach the same key are the same thing." ;
+    rdfs:subClassOf core:Concept .
+
+:hasLinkKey a owl:ObjectProperty ;
+    rdfs:label "has link key" ;
+    rdfs:comment """Links a broadcast :MediaItem to the shared media-item key node of the
+media-library-link contract: the key of its kind, normalized stream title and start year.""" ;
+    rdfs:subPropertyOf core:sameMediaItem ;
+    rdfs:domain core:MediaItem ;
+    rdfs:range :LinkKey .

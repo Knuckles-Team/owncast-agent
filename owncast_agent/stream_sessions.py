@@ -16,6 +16,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from owncast_agent.media_link import LINK_KEY_FIELD, media_link_key
+
 SESSION_FILE_ENV = "OWNCAST_SESSION_FILE"
 MAX_SESSIONS = 5_000
 
@@ -91,6 +93,9 @@ class StreamSessions:
                 if ended is not None and began is not None and ended >= began:
                     record["end"] = status["lastDisconnectTime"]
             record["peak"] = peak
+            title = status.get("streamTitle")
+            if isinstance(title, str) and title.strip():
+                record["title"] = title.strip()
             sessions[start] = record
             for stale in sorted(sessions, key=lambda key: _moment(key) or datetime.min)[
                 : max(0, len(sessions) - MAX_SESSIONS)
@@ -103,8 +108,24 @@ class StreamSessions:
         with _LOCK:
             sessions = self._load().get(self.instance, {})
         return [
-            {"start": r["start"], "end": r["end"], "peak_viewers": r["peak"]}
+            _entry(r)
             for r in sorted(
                 sessions.values(), key=lambda r: _moment(r["start"]) or datetime.min
             )
         ]
+
+
+def _entry(record: dict[str, Any]) -> dict[str, Any]:
+    """One history entry; a titled broadcast also carries its media link key."""
+    entry: dict[str, Any] = {
+        "start": record["start"],
+        "end": record["end"],
+        "peak_viewers": record["peak"],
+    }
+    title = record.get("title")
+    if title:
+        entry["title"] = title
+        key = media_link_key(title, record["start"])
+        if key is not None:
+            entry[LINK_KEY_FIELD] = key
+    return entry

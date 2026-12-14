@@ -13,6 +13,23 @@ CONNECTOR: str = "owncast-mcp"
 
 SOURCES: tuple[Any, ...] = (
     source_meta(
+        tool="owncast_get_stream_history",
+        source_id="owncast-stream-history",
+        record_type="MediaItem",
+        id_field="start",
+        records_path="sessions",
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "MediaLinkKey",
+                "contract": "media-library-link",
+                "role": "peer",
+            },
+        ],
+        server="owncast-mcp",
+        title_field="title",
+    ),
+    source_meta(
         tool="owncast_get_followers",
         source_id="owncast-followers",
         record_type="owncast_follower",
