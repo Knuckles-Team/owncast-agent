@@ -72,3 +72,36 @@ references only.
 5. Confirm traces arrive under the expected opaque tenant/run identifiers and
    contain no captured content.
 6. Record only sanitized pass/fail evidence and version identifiers.
+
+## Optional settings
+
+Beyond the required `OWNCAST_URL` and `OWNCAST_TOKEN` (see
+[Deployment](deployment.md#configuration-environment)), these settings are
+read from the environment. [`.env.example`](https://github.com/Knuckles-Team/owncast-agent/blob/main/.env.example)
+is a copy-paste starting point.
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `OWNCAST_SESSION_FILE` | JSON file where past broadcasts (start, end, peak viewers) are kept for `owncast_get_stream_history`. | `owncast-agent/sessions.json` under the user state directory (`$XDG_STATE_HOME`) |
+| `ENABLE_OTEL` | Enable OpenTelemetry export. | `True` in `.env.example` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP collector endpoint. | unset |
+| `OTEL_EXPORTER_OTLP_PROTOCOL` | OTLP protocol, for example `http/protobuf`. | unset |
+| `EUNOMIA_TYPE` | Tool authorization mode: `none`, `embedded` or `remote`. | `none` |
+| `EUNOMIA_POLICY_FILE` | Policy file for `embedded` mode. | `mcp_policies.json` |
+| `EUNOMIA_REMOTE_URL` | Policy server for `remote` mode. | unset |
+
+## Limiting which tools are exposed
+
+A delegated agent rarely needs every tool. The
+tool-visibility policy comes from the shared `scion-sdk` server and applies
+the same way to every connector.
+
+- **Server policy.** Set `MCP_ENABLED_TOOLS` / `MCP_DISABLED_TOOLS` (comma-separated
+  tool names) and `MCP_ENABLED_TAGS` / `MCP_DISABLED_TAGS` (comma-separated tags),
+  or pass `--tools` / `--toolsets` and `--disabled-tools` / `--disabled-toolsets`
+  at startup. The command-line flags replace the matching environment list.
+- **Per-client narrowing (HTTP transports).** A client may narrow, never widen,
+  the server policy with the headers `x-mcp-enabled-tools`, `x-mcp-disabled-tools`,
+  `x-mcp-enabled-tags` and `x-mcp-disabled-tags`, or the equivalent query
+  parameters `?tools=a,b`, `?disabled_tools=a,b`, `?tags=x` and `?disabled_tags=x`.
+- A malformed client filter exposes nothing rather than everything.
