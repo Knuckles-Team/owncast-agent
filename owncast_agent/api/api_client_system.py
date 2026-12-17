@@ -1,6 +1,7 @@
+import logging
 from typing import Any
 
-import logging
+from scion_sdk.mcp.destructive import destructive_operation
 
 from owncast_agent.api.api_client_base import BaseApiClient
 from owncast_agent.stream_sessions import StreamSessions
@@ -43,6 +44,7 @@ class OwncastApi(BaseApiClient):
         """Get current inboard broadcaster"""
         return self._request("GET", "/admin/status", params=None, data=None)
 
+    @destructive_operation
     def disconnect_inbound_connection(
         self,
     ) -> dict[str, Any]:
@@ -88,12 +90,14 @@ class OwncastApi(BaseApiClient):
         """Return the auto-update features that are supported for this instance"""
         return self._request("GET", "/admin/update/options", params=None, data=None)
 
+    @destructive_operation
     def auto_update_start(
         self,
     ) -> dict[str, Any]:
         """Begin the auto-update"""
         return self._request("GET", "/admin/update/start", params=None, data=None)
 
+    @destructive_operation
     def auto_update_force_quit(
         self,
     ) -> dict[str, Any]:
@@ -112,12 +116,14 @@ class OwncastApi(BaseApiClient):
         """Endpoint to interface with Prometheus"""
         return self._request("GET", "/admin/prometheus", params=None, data=None)
 
+    @destructive_operation
     def post_prometheus_api(
         self,
     ) -> dict[str, Any]:
         """Endpoint to interface with Prometheus"""
         return self._request("POST", "/admin/prometheus", params=None, data=None)
 
+    @destructive_operation
     def put_prometheus_api(
         self,
     ) -> dict[str, Any]:
@@ -130,6 +136,7 @@ class OwncastApi(BaseApiClient):
         """Endpoint to interface with Prometheus"""
         return self._request("DELETE", "/admin/prometheus", params=None, data=None)
 
+    @destructive_operation
     def send_federated_message(self, body: dict) -> dict[str, Any]:
         """Send a public message to the Fediverse from the server's user"""
         return self._request("POST", "/admin/federation/send", params=None, data=body)
@@ -178,12 +185,14 @@ class OwncastApi(BaseApiClient):
         """Get all the webhooks"""
         return self._request("GET", "/admin/webhooks", params=None, data=None)
 
+    @destructive_operation
     def delete_webhook(self, id: int | None = None) -> dict[str, Any]:
         """Delete a single webhook"""
         return self._request(
             "POST", "/admin/webhooks/delete", params=None, data={"id": id}
         )
 
+    @destructive_operation
     def create_webhook(
         self, url: str | None = None, events: list | None = None
     ) -> dict[str, Any]:
@@ -201,12 +210,14 @@ class OwncastApi(BaseApiClient):
         """Get all access tokens"""
         return self._request("GET", "/admin/accesstokens", params=None, data=None)
 
+    @destructive_operation
     def delete_external_apiuser(self, token: str | None = None) -> dict[str, Any]:
         """Delete a single external API user"""
         return self._request(
             "POST", "/admin/accesstokens/delete", params=None, data={"token": token}
         )
 
+    @destructive_operation
     def create_external_apiuser(
         self, name: str | None = None, scopes: list | None = None
     ) -> dict[str, Any]:

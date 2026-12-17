@@ -80,6 +80,38 @@ def register_kg_tools(mcp: FastMCP):
         )
 
 
+#: Owncast serves these state-changing admin operations over GET, so the SDK derives a
+#: read-only annotation from the verb. They stop the stream, restart or update the
+#: server, or reset the directory registration, so the connector declares them
+#: destructive itself.
+GET_VERB_STATE_CHANGES = (
+    "owncast_auto_update_start",
+    "owncast_auto_update_force_quit",
+    "owncast_disconnect_inbound_connection",
+    "owncast_reset_ypregistration",
+)
+
+
+def declare_state_changing_gets(mcp: FastMCP) -> None:
+    """Replace the read-only annotation of each GET-verb state change."""
+    from mcp.types import ToolAnnotations
+
+    components = getattr(getattr(mcp, "_local_provider", None), "_components", {})
+    found = 0
+    for key, tool in components.items():
+        if str(key).startswith("tool:") and tool.name in GET_VERB_STATE_CHANGES:
+            tool.annotations = ToolAnnotations(
+                title=getattr(tool.annotations, "title", None),
+                readOnlyHint=False,
+                destructiveHint=True,
+                idempotentHint=False,
+                openWorldHint=True,
+            )
+            found += 1
+    if found != len(GET_VERB_STATE_CHANGES):
+        raise RuntimeError("a GET-verb state change is not registered as a tool")
+
+
 def register_server_surface(mcp: FastMCP) -> list[str]:
     """Reuse the existing health route and tool registrars in legacy order."""
 
@@ -94,6 +126,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         service="owncast-agent",
         tools_module=sys.modules[__name__],
     )
+    declare_state_changing_gets(mcp)
 
     return registered_tags
 

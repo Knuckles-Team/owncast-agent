@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from owncast_agent.api.api_client_base import BaseApiClient
 
 
@@ -55,6 +57,7 @@ class OwncastApi(BaseApiClient):
         """
         return self._request("POST", "/auth/provider/indieauth", params=None, data=None)
 
+    @destructive_operation
     def register_fediverse_otprequest(
         self, access_token: str, account: str | None = None
     ) -> dict[str, Any]:
