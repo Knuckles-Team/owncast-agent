@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R013)."""
+"""Every hand-written tool states its effect (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R020)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R013")
+pytestmark = pytest.mark.spec("CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R020")
 
 PACKAGE = "owncast_agent"
 

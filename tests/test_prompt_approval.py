@@ -1,4 +1,4 @@
-"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012)."""
+"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R018)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-pytestmark = [pytest.mark.spec("CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012")]
+pytestmark = [pytest.mark.spec("CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R018")]
 
 PROMPTS = Path(__file__).resolve().parents[1] / "owncast_agent" / "prompts"
 MARK = "Changes and approval:"
