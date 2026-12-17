@@ -43,6 +43,7 @@ The fleet operator and the engine rely on this behaviour of `owncast-agent`: `py
 - **FR-005**: Site administrator agent: maintain the server configuration, integrations and webhooks. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R009`.
 - **FR-006**: Stream operator agent. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R010`.
 - **FR-007**: Owncast Streaming Operations Specialist agent. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R011`.
+- **FR-008**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012`.
 
 ## Success Criteria
 
@@ -53,6 +54,7 @@ The fleet operator and the engine rely on this behaviour of `owncast-agent`: `py
 - **SC-005**: The prompt `owncast-site-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R009`.
 - **SC-006**: The prompt `owncast-stream-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R010`.
 - **SC-007**: The prompt `streaming_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R011`.
+- **SC-008**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012`.
 
 ## Assumptions
 
@@ -70,6 +72,7 @@ The fleet operator and the engine rely on this behaviour of `owncast-agent`: `py
 | FR-005 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 | FR-006 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
 | FR-007 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012` | plan.md Production caller chain | T-009 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |
 
 ## Cross-connector use cases
 

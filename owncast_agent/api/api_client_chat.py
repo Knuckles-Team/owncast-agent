@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from owncast_agent.api.api_client_base import BaseApiClient
 
 
@@ -24,6 +26,7 @@ class OwncastApi(BaseApiClient):
             data={"displayName": display_name},
         )
 
+    @destructive_operation
     def update_message_visibility(
         self, access_token: str, body: dict
     ) -> dict[str, Any]:
@@ -38,6 +41,7 @@ class OwncastApi(BaseApiClient):
             data=body,
         )
 
+    @destructive_operation
     def update_user_enabled(
         self,
         access_token: str,
@@ -67,12 +71,14 @@ class OwncastApi(BaseApiClient):
         """Get all chat messages for the admin, unfiltered"""
         return self._request("GET", "/admin/chat/messages", params=None, data=None)
 
+    @destructive_operation
     def update_message_visibility_admin(self, body: dict) -> dict[str, Any]:
         """Update visibility of chat messages"""
         return self._request(
             "POST", "/admin/chat/messagevisibility", params=None, data=body
         )
 
+    @destructive_operation
     def update_user_enabled_admin(
         self, user_id: str | None = None, enabled: bool | None = None
     ) -> dict[str, Any]:
@@ -95,12 +101,14 @@ class OwncastApi(BaseApiClient):
             "GET", "/admin/chat/users/disabled", params=None, data=None
         )
 
+    @destructive_operation
     def ban_ipaddress(self, body: dict) -> dict[str, Any]:
         """Ban an IP address"""
         return self._request(
             "POST", "/admin/chat/users/ipbans/create", params=None, data=body
         )
 
+    @destructive_operation
     def unban_ipaddress(self, body: dict) -> dict[str, Any]:
         """Remove an IP ban"""
         return self._request(
@@ -113,6 +121,7 @@ class OwncastApi(BaseApiClient):
         """Get all banned IP addresses"""
         return self._request("GET", "/admin/chat/users/ipbans", params=None, data=None)
 
+    @destructive_operation
     def update_user_moderator(
         self, user_id: str | None = None, is_moderator: bool | None = None
     ) -> dict[str, Any]:
@@ -141,6 +150,7 @@ class OwncastApi(BaseApiClient):
         """Get list of custom emojis supported in the chat"""
         return self._request("GET", "/emoji", params=None, data=None)
 
+    @destructive_operation
     def upload_custom_emoji(
         self, name: str | None = None, data: str | None = None
     ) -> dict[str, Any]:
@@ -152,6 +162,7 @@ class OwncastApi(BaseApiClient):
             data={"name": name, "data": data},
         )
 
+    @destructive_operation
     def delete_custom_emoji(self, name: str | None = None) -> dict[str, Any]:
         """Delete custom emoji"""
         return self._request(
