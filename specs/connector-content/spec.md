@@ -38,22 +38,12 @@ The fleet operator and the engine rely on this behaviour of `owncast-agent`: `py
 
 - **FR-001**: Default content. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Pack extends only the core ontology. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R003`.
-- **FR-003**: Chat moderator agent. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R007`.
-- **FR-004**: Community manager agent. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R008`.
-- **FR-005**: Site administrator agent: maintain the server configuration, integrations and webhooks. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R009`.
-- **FR-006**: Stream operator agent. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R010`.
-- **FR-007**: Owncast Streaming Operations Specialist agent. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R011`.
 - **FR-008**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: No pack term redeclares a core term and no retired IRI base remains. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R003`.
-- **SC-003**: The prompt `owncast-chat-moderator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R007`.
-- **SC-004**: The prompt `owncast-community-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R008`.
-- **SC-005**: The prompt `owncast-site-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R009`.
-- **SC-006**: The prompt `owncast-stream-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R010`.
-- **SC-007**: The prompt `streaming_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R011`.
 - **SC-008**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012`.
 
 ## Assumptions
@@ -67,11 +57,6 @@ The fleet operator and the engine rely on this behaviour of `owncast-agent`: `py
 |---|---|---|---|---|
 | FR-001 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R003` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
-| FR-003 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
-| FR-004 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
-| FR-005 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
-| FR-006 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
-| FR-007 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 | FR-008 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012` | plan.md Production caller chain | T-009 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |
 
 ## Cross-connector use cases

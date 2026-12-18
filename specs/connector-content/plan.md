@@ -166,11 +166,6 @@ None. The constitution check passed.
 ## Production caller chain
 
 - `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R001`: `owncast-mcp` in `pyproject.toml` runs `owncast_agent.mcp_server:mcp_server`, which builds the server from the `scion_sdk.connector` entry point `owncast_agent:connector` (`owncast_agent/__init__.py:106`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
-- `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `owncast_agent/prompts/owncast-chat-moderator.json` served by the SDK from the package.
-- `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `owncast_agent/prompts/owncast-community-manager.json` served by the SDK from the package.
-- `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `owncast_agent/prompts/owncast-site-administrator.json` served by the SDK from the package.
-- `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `owncast_agent/prompts/owncast-stream-operator.json` served by the SDK from the package.
-- `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R011`: MCP `prompts/list` -> `owncast_agent/prompts/streaming_specialist.json` served by the SDK from the package.
 - `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R012`: MCP `prompts/list` reaches the prompts under `owncast_agent/prompts/`; the destructive declaration of each served tool is what the caller's approval rules read before a call.
 
 ## Cross-repo seams
