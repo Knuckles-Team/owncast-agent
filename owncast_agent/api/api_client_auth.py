@@ -1,9 +1,12 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from owncast_agent.api.api_client_base import BaseApiClient
 
 
 class OwncastApi(BaseApiClient):
+    @destructive_operation
     def start_indie_auth_flow(
         self, access_token: str, auth_host: str | None = None
     ) -> dict[str, Any]:
@@ -46,15 +49,27 @@ class OwncastApi(BaseApiClient):
             data=None,
         )
 
+    # Row: CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R022
+    @destructive_operation
     def handle_indie_auth_endpoint_post(
-        self,
+        self, code: str, redirect_uri: str, client_id: str, code_verifier: str
     ) -> dict[str, Any]:
-        """Handles IndieAuth from form submission
+        """Complete an IndieAuth sign-in with the code of the pending request
 
         CONCEPT:AU-ECO.mcp.fastmcp-middleware
         """
-        return self._request("POST", "/auth/provider/indieauth", params=None, data=None)
+        return self._request(
+            "POST",
+            "/auth/provider/indieauth",
+            form={
+                "code": code,
+                "redirect_uri": redirect_uri,
+                "client_id": client_id,
+                "code_verifier": code_verifier,
+            },
+        )
 
+    @destructive_operation
     def register_fediverse_otprequest(
         self, access_token: str, account: str | None = None
     ) -> dict[str, Any]:
@@ -69,6 +84,7 @@ class OwncastApi(BaseApiClient):
             data={"account": account},
         )
 
+    @destructive_operation
     def verify_fediverse_otprequest(self, code: str | None = None) -> dict[str, Any]:
         """Verify Fediverse OTP code
 

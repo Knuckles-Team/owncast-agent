@@ -75,7 +75,6 @@ This table is auto-generated from the live server — do not edit by hand.
 | `owncast_create_webhook` | `OWNCAST_APITOOL` | Create a single webhook |
 | `owncast_delete_custom_emoji` | `OWNCAST_APITOOL` | Delete custom emoji |
 | `owncast_delete_external_apiuser` | `OWNCAST_APITOOL` | Delete a single external API user |
-| `owncast_delete_prometheus_api` | `OWNCAST_APITOOL` | Endpoint to interface with Prometheus |
 | `owncast_delete_webhook` | `OWNCAST_APITOOL` | Delete a single webhook |
 | `owncast_disconnect_inbound_connection` | `OWNCAST_APITOOL` | Disconnect inbound stream |
 | `owncast_external_get_chat_messages` | `OWNCAST_APITOOL` | Get chat history |
@@ -101,7 +100,7 @@ This table is auto-generated from the live server — do not edit by hand.
 | `owncast_get_logs` | `OWNCAST_APITOOL` | Get all logs |
 | `owncast_get_moderators` | `OWNCAST_APITOOL` | Get a list of moderator users |
 | `owncast_get_pending_follow_requests` | `OWNCAST_APITOOL` | Get a list of pending follow requests |
-| `owncast_get_prometheus_api` | `OWNCAST_APITOOL` | Endpoint to interface with Prometheus |
+| `owncast_get_prometheus_api` | `OWNCAST_APITOOL` | Read the server's metrics in the Prometheus text format |
 | `owncast_get_server_config` | `OWNCAST_APITOOL` | Get the current server config |
 | `owncast_get_status` | `OWNCAST_APITOOL` | Get the status of the server |
 | `owncast_get_stream_history` | `OWNCAST_APITOOL` | List each past broadcast with its start, end and peak viewers |
@@ -114,11 +113,9 @@ This table is auto-generated from the live server — do not edit by hand.
 | `owncast_get_webhooks` | `OWNCAST_APITOOL` | Get all the webhooks |
 | `owncast_get_ypresponse` | `OWNCAST_APITOOL` | Get the YP protocol data |
 | `owncast_handle_indie_auth_endpoint_get` | `OWNCAST_APITOOL` | Handles the IndieAuth auth endpoint |
-| `owncast_handle_indie_auth_endpoint_post` | `OWNCAST_APITOOL` | Handles IndieAuth from form submission |
+| `owncast_handle_indie_auth_endpoint_post` | `OWNCAST_APITOOL` | Complete an IndieAuth sign-in with the code of the pending request |
 | `owncast_handle_indie_auth_redirect` | `OWNCAST_APITOOL` | Handle the redirect from an IndieAuth server to continue the auth flow |
 | `owncast_ping` | `OWNCAST_APITOOL` | Tell the backend you're an active viewer |
-| `owncast_post_prometheus_api` | `OWNCAST_APITOOL` | Endpoint to interface with Prometheus |
-| `owncast_put_prometheus_api` | `OWNCAST_APITOOL` | Endpoint to interface with Prometheus |
 | `owncast_register_anonymous_chat_user` | `OWNCAST_APITOOL` | Registers an anonymous chat user |
 | `owncast_register_fediverse_otprequest` | `OWNCAST_APITOOL` | Register a Fediverse OTP request |
 | `owncast_register_for_live_notifications` | `OWNCAST_APITOOL` | Register for notifications |
@@ -149,7 +146,7 @@ This table is auto-generated from the live server — do not edit by hand.
 | `owncast_set_enable_established_chat_user_mode` | `OWNCAST_APITOOL` | Enable/disable chat established user mode |
 | `owncast_set_external_actions` | `OWNCAST_APITOOL` | Update external action links |
 | `owncast_set_extra_page_content` | `OWNCAST_APITOOL` | Change the extra page content in memory |
-| `owncast_set_favicon` | `OWNCAST_APITOOL` | Upload custom favicon |
+| `owncast_set_favicon` | `OWNCAST_APITOOL` | Set the favicon from a PNG or ICO data URI (data:image/png;base64,...), 200 KB at most |
 | `owncast_set_federation_activity_private` | `OWNCAST_APITOOL` | Set if federation activities are private |
 | `owncast_set_federation_block_domains` | `OWNCAST_APITOOL` | Set Federation blocked domains |
 | `owncast_set_federation_enabled` | `OWNCAST_APITOOL` | Enable/disable federation features |

@@ -77,7 +77,7 @@ class StreamSessions:
     def observe(self, status: dict[str, Any]) -> None:
         """Fold one ``/status`` payload into the persisted sessions."""
         start = status.get("lastConnectTime")
-        if _moment(start) is None:
+        if not isinstance(start, str) or _moment(start) is None:
             return
         online = bool(status.get("online"))
         with _LOCK:

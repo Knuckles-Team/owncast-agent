@@ -6,6 +6,7 @@ import ast
 import importlib
 import importlib.util
 from pathlib import Path
+from typing import TypeGuard
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP = {".git", ".venv", "venv", "node_modules", "build", "dist", ".tox", "__pycache__"}
@@ -20,8 +21,8 @@ def _python_files() -> list[Path]:
     ]
 
 
-def _is_sdk(name: str | None) -> bool:
-    return bool(name) and (name == "scion_sdk" or name.startswith("scion_sdk."))
+def _is_sdk(name: str | None) -> TypeGuard[str]:
+    return name is not None and (name == "scion_sdk" or name.startswith("scion_sdk."))
 
 
 def test_every_scion_sdk_import_resolves_on_the_pinned_release() -> None:

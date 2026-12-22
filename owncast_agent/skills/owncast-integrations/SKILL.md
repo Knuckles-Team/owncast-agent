@@ -30,32 +30,29 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 ### `owncast-manage-api-user`
 
 1. `owncast_get_external_apiusers` (no parameters) - Get external apiusers.
-2. `owncast_create_external_apiuser` (`name`, `scopes`) - Create external apiuser.
+2. `owncast_create_external_apiuser` (`confirm`, `name`, `scopes`) - Create external apiuser. (destructive: ask the operator first)
 3. `owncast_delete_external_apiuser` (`confirm`, `token`) - Delete external apiuser. (destructive: ask the operator first)
 
 ### `owncast-manage-webhook`
 
 1. `owncast_get_webhooks` (no parameters) - Get webhooks.
-2. `owncast_create_webhook` (`events`, `url`) - Create webhook.
+2. `owncast_create_webhook` (`confirm`, `events`, `url`) - Create webhook. (destructive: ask the operator first)
 3. `owncast_delete_webhook` (`confirm`, `id`) - Delete webhook. (destructive: ask the operator first)
 
 ### `owncast-manage-prometheus`
 
-1. `owncast_get_prometheus_api` (no parameters) - Get prometheus api.
-2. `owncast_post_prometheus_api` (no parameters) - Post prometheus api.
-3. `owncast_put_prometheus_api` (no parameters) - Put prometheus api.
-4. `owncast_delete_prometheus_api` (`confirm`) - Delete prometheus api. (destructive: ask the operator first)
+1. `owncast_get_prometheus_api` (no parameters) - Read the server's metrics in the Prometheus text format.
 
 ### `owncast-manage-external-api`
 
 1. `owncast_external_get_status` (no parameters) - Run external get status.
-2. `owncast_external_set_stream_title` (`body`) - Run external set stream title.
+2. `owncast_external_set_stream_title` (`confirm`, `body`) - Run external set stream title. (destructive: ask the operator first)
 
 ### `owncast-manage-indie-auth`
 
-1. `owncast_start_indie_auth_flow` (`access_token`, `auth_host`) - Start indie auth flow.
+1. `owncast_start_indie_auth_flow` (`confirm`, `access_token`, `auth_host`) - Start indie auth flow. (destructive: ask the operator first)
 2. `owncast_handle_indie_auth_endpoint_get` (`client_id`, `code_challenge`, `redirect_uri`, `state`) - Handle indie auth endpoint get.
-3. `owncast_handle_indie_auth_endpoint_post` (no parameters) - Handle indie auth endpoint post.
+3. `owncast_handle_indie_auth_endpoint_post` (`confirm`, `client_id`, `code`, `code_verifier`, `redirect_uri`) - Complete an IndieAuth sign-in. (destructive: ask the operator first)
 4. `owncast_handle_indie_auth_redirect` (`state`) - Handle indie auth redirect.
 
 ## Guardrails

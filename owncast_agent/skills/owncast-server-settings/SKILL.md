@@ -35,47 +35,47 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 
 ### `owncast-manage-appearance`
 
-1. `owncast_set_custom_color_variable_values` (`value`) - Set custom color variable values.
-2. `owncast_set_custom_javascript` (`body`) - Set custom javascript.
-3. `owncast_set_custom_offline_message` (`body`) - Set custom offline message.
-4. `owncast_set_custom_styles` (`body`) - Set custom styles.
-5. `owncast_set_external_actions` (`value`) - Set external actions.
-6. `owncast_set_extra_page_content` (`body`) - Set extra page content.
-7. `owncast_set_favicon` (no parameters) - Set favicon.
-8. `owncast_set_logo` (`body`) - Set logo.
+1. `owncast_set_custom_color_variable_values` (`confirm`, `value`) - Set custom color variable values. (destructive: ask the operator first)
+2. `owncast_set_custom_javascript` (`confirm`, `body`) - Set custom javascript. (destructive: ask the operator first)
+3. `owncast_set_custom_offline_message` (`confirm`, `body`) - Set custom offline message. (destructive: ask the operator first)
+4. `owncast_set_custom_styles` (`confirm`, `body`) - Set custom styles. (destructive: ask the operator first)
+5. `owncast_set_external_actions` (`confirm`, `value`) - Set external actions. (destructive: ask the operator first)
+6. `owncast_set_extra_page_content` (`confirm`, `body`) - Set extra page content. (destructive: ask the operator first)
+7. `owncast_set_favicon` (`confirm`, `favicon`) - Set the favicon from a PNG or ICO data URI. (destructive: ask the operator first)
+8. `owncast_set_logo` (`confirm`, `body`) - Set logo. (destructive: ask the operator first)
 9. `owncast_reset_favicon` (`confirm`) - Reset favicon. (destructive: ask the operator first)
 
 ### `owncast-manage-identity`
 
-1. `owncast_set_admin_password` (`body`) - Set admin password.
-2. `owncast_set_directory_enabled` (`body`) - Set directory enabled.
-3. `owncast_set_disable_search_indexing` (`body`) - Set disable search indexing.
-4. `owncast_set_hide_viewer_count` (`body`) - Set hide viewer count.
-5. `owncast_set_nsfw` (`body`) - Set nsfw.
-6. `owncast_set_server_name` (`body`) - Set server name.
-7. `owncast_set_server_summary` (`body`) - Set server summary.
-8. `owncast_set_server_url` (`body`) - Set server url.
-9. `owncast_set_server_welcome_message` (`body`) - Set server welcome message.
-10. `owncast_set_social_handles` (`value`) - Set social handles.
+1. `owncast_set_admin_password` (`confirm`, `body`) - Set admin password. (destructive: ask the operator first)
+2. `owncast_set_directory_enabled` (`confirm`, `body`) - Set directory enabled. (destructive: ask the operator first)
+3. `owncast_set_disable_search_indexing` (`confirm`, `body`) - Set disable search indexing. (destructive: ask the operator first)
+4. `owncast_set_hide_viewer_count` (`confirm`, `body`) - Set hide viewer count. (destructive: ask the operator first)
+5. `owncast_set_nsfw` (`confirm`, `body`) - Set nsfw. (destructive: ask the operator first)
+6. `owncast_set_server_name` (`confirm`, `body`) - Set server name. (destructive: ask the operator first)
+7. `owncast_set_server_summary` (`confirm`, `body`) - Set server summary. (destructive: ask the operator first)
+8. `owncast_set_server_url` (`confirm`, `body`) - Set server url. (destructive: ask the operator first)
+9. `owncast_set_server_welcome_message` (`confirm`, `body`) - Set server welcome message. (destructive: ask the operator first)
+10. `owncast_set_social_handles` (`confirm`, `value`) - Set social handles. (destructive: ask the operator first)
 
 ### `owncast-manage-notifications`
 
-1. `owncast_set_browser_notification_configuration` (`value`) - Set browser notification configuration.
-2. `owncast_set_discord_notification_configuration` (`value`) - Set discord notification configuration.
+1. `owncast_set_browser_notification_configuration` (`confirm`, `value`) - Set browser notification configuration. (destructive: ask the operator first)
+2. `owncast_set_discord_notification_configuration` (`confirm`, `value`) - Set discord notification configuration. (destructive: ask the operator first)
 
 ### `owncast-manage-video`
 
-1. `owncast_set_ffmpeg_path` (`body`) - Set ffmpeg path.
-2. `owncast_set_rtmpserver_port` (`body`) - Set rtmpserver port.
-3. `owncast_set_s3_configuration` (`value`) - Set s3 configuration.
-4. `owncast_set_socket_host_override` (`body`) - Set socket host override.
-5. `owncast_set_stream_keys` (`value`) - Set stream keys.
-6. `owncast_set_stream_latency_level` (`body`) - Set stream latency level.
-7. `owncast_set_tags` (`body`) - Set tags.
-8. `owncast_set_video_codec` (`body`) - Set video codec.
-9. `owncast_set_video_serving_endpoint` (`body`) - Set video serving endpoint.
-10. `owncast_set_web_server_ip` (`body`) - Set web server ip.
-11. `owncast_set_web_server_port` (`body`) - Set web server port.
+1. `owncast_set_ffmpeg_path` (`confirm`, `body`) - Set ffmpeg path. (destructive: ask the operator first)
+2. `owncast_set_rtmpserver_port` (`confirm`, `body`) - Set rtmpserver port. (destructive: ask the operator first)
+3. `owncast_set_s3_configuration` (`confirm`, `value`) - Set s3 configuration. (destructive: ask the operator first)
+4. `owncast_set_socket_host_override` (`confirm`, `body`) - Set socket host override. (destructive: ask the operator first)
+5. `owncast_set_stream_keys` (`confirm`, `value`) - Set stream keys. (destructive: ask the operator first)
+6. `owncast_set_stream_latency_level` (`confirm`, `body`) - Set stream latency level. (destructive: ask the operator first)
+7. `owncast_set_tags` (`confirm`, `body`) - Set tags. (destructive: ask the operator first)
+8. `owncast_set_video_codec` (`confirm`, `body`) - Set video codec. (destructive: ask the operator first)
+9. `owncast_set_video_serving_endpoint` (`confirm`, `body`) - Set video serving endpoint. (destructive: ask the operator first)
+10. `owncast_set_web_server_ip` (`confirm`, `body`) - Set web server ip. (destructive: ask the operator first)
+11. `owncast_set_web_server_port` (`confirm`, `body`) - Set web server port. (destructive: ask the operator first)
 
 ## Guardrails
 

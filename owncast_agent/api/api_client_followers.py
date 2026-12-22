@@ -1,9 +1,12 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from owncast_agent.api.api_client_base import BaseApiClient
 
 
 class OwncastApi(BaseApiClient):
+    @destructive_operation
     def remote_follow(self, account: str | None = None) -> dict[str, Any]:
         """Request remote follow"""
         return self._request(
@@ -44,6 +47,7 @@ class OwncastApi(BaseApiClient):
         """Get a list of rejected or blocked follows"""
         return self._request("GET", "/admin/followers/blocked", params=None, data=None)
 
+    @destructive_operation
     def approve_follower(
         self, actor_iri: str | None = None, approved: bool | None = None
     ) -> dict[str, Any]:

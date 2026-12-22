@@ -30,17 +30,17 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 
 ### `owncast-manage-maintenance`
 
-1. `owncast_auto_update_force_quit` (no parameters) - Run auto update force quit.
+1. `owncast_auto_update_force_quit` (`confirm`) - Run auto update force quit. (destructive: ask the operator first)
 2. `owncast_auto_update_options` (no parameters) - Run auto update options.
-3. `owncast_auto_update_start` (no parameters) - Run auto update start.
+3. `owncast_auto_update_start` (`confirm`) - Run auto update start. (destructive: ask the operator first)
 
 ### `owncast-manage-broadcast`
 
 1. `owncast_get_status` (no parameters) - Get status.
 2. `owncast_ping` (no parameters) - Ping.
 3. `owncast_status_admin` (no parameters) - Status admin.
-4. `owncast_disconnect_inbound_connection` (no parameters) - Run disconnect inbound connection.
-5. `owncast_set_stream_title` (`body`) - Set stream title.
+4. `owncast_disconnect_inbound_connection` (`confirm`) - Run disconnect inbound connection. (destructive: ask the operator first)
+5. `owncast_set_stream_title` (`confirm`, `body`) - Set stream title. (destructive: ask the operator first)
 
 ### `owncast-inspect-viewers`
 
@@ -60,14 +60,14 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 1. `owncast_get_logs` (no parameters) - Get logs.
 2. `owncast_get_warnings` (no parameters) - Get warnings.
 3. `owncast_get_ypresponse` (no parameters) - Get ypresponse.
-4. `owncast_reset_ypregistration` (no parameters) - Reset ypregistration. (destructive: ask the operator first)
+4. `owncast_reset_ypregistration` (`confirm`) - Reset ypregistration. (destructive: ask the operator first) (destructive: ask the operator first)
 
 ### `owncast-manage-playback`
 
 1. `owncast_get_video_playback_metrics` (no parameters) - Get video playback metrics.
 2. `owncast_get_video_stream_output_variants` (no parameters) - Get video stream output variants.
-3. `owncast_report_playback_metrics` (`body`) - Run report playback metrics.
-4. `owncast_set_stream_output_variants` (`value`) - Set stream output variants.
+3. `owncast_report_playback_metrics` (`confirm`, `body`) - Run report playback metrics. (destructive: ask the operator first)
+4. `owncast_set_stream_output_variants` (`confirm`, `value`) - Set stream output variants. (destructive: ask the operator first)
 
 ## Guardrails
 

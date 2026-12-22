@@ -1,6 +1,7 @@
+import logging
 from typing import Any
 
-import logging
+from scion_sdk.mcp.destructive import destructive_operation
 
 from owncast_agent.api.api_client_base import BaseApiClient
 from owncast_agent.stream_sessions import StreamSessions
@@ -43,11 +44,12 @@ class OwncastApi(BaseApiClient):
         """Get current inboard broadcaster"""
         return self._request("GET", "/admin/status", params=None, data=None)
 
+    @destructive_operation
     def disconnect_inbound_connection(
         self,
     ) -> dict[str, Any]:
         """Disconnect inbound stream"""
-        return self._request("GET", "/admin/disconnect", params=None, data=None)
+        return self._request("POST", "/admin/disconnect", params=None, data=None)
 
     def get_viewers_over_time(self, window_start: str | None = None) -> dict[str, Any]:
         """Get viewer count over time"""
@@ -88,12 +90,14 @@ class OwncastApi(BaseApiClient):
         """Return the auto-update features that are supported for this instance"""
         return self._request("GET", "/admin/update/options", params=None, data=None)
 
+    @destructive_operation
     def auto_update_start(
         self,
     ) -> dict[str, Any]:
         """Begin the auto-update"""
         return self._request("GET", "/admin/update/start", params=None, data=None)
 
+    @destructive_operation
     def auto_update_force_quit(
         self,
     ) -> dict[str, Any]:
@@ -106,30 +110,14 @@ class OwncastApi(BaseApiClient):
         """Get video playback metrics"""
         return self._request("GET", "/admin/metrics/video", params=None, data=None)
 
+    # Row: CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R021
     def get_prometheus_api(
         self,
     ) -> dict[str, Any]:
-        """Endpoint to interface with Prometheus"""
+        """Read the server's metrics in the Prometheus text format"""
         return self._request("GET", "/admin/prometheus", params=None, data=None)
 
-    def post_prometheus_api(
-        self,
-    ) -> dict[str, Any]:
-        """Endpoint to interface with Prometheus"""
-        return self._request("POST", "/admin/prometheus", params=None, data=None)
-
-    def put_prometheus_api(
-        self,
-    ) -> dict[str, Any]:
-        """Endpoint to interface with Prometheus"""
-        return self._request("PUT", "/admin/prometheus", params=None, data=None)
-
-    def delete_prometheus_api(
-        self,
-    ) -> dict[str, Any]:
-        """Endpoint to interface with Prometheus"""
-        return self._request("DELETE", "/admin/prometheus", params=None, data=None)
-
+    @destructive_operation
     def send_federated_message(self, body: dict) -> dict[str, Any]:
         """Send a public message to the Fediverse from the server's user"""
         return self._request("POST", "/admin/federation/send", params=None, data=body)
@@ -145,10 +133,12 @@ class OwncastApi(BaseApiClient):
             data=None,
         )
 
+    @destructive_operation
     def report_playback_metrics(self, body: dict) -> dict[str, Any]:
         """Save video playback metrics for future video health recording"""
         return self._request("POST", "/metrics/playback", params=None, data=body)
 
+    @destructive_operation
     def register_for_live_notifications(
         self,
         access_token: str,
@@ -178,12 +168,14 @@ class OwncastApi(BaseApiClient):
         """Get all the webhooks"""
         return self._request("GET", "/admin/webhooks", params=None, data=None)
 
+    @destructive_operation
     def delete_webhook(self, id: int | None = None) -> dict[str, Any]:
         """Delete a single webhook"""
         return self._request(
             "POST", "/admin/webhooks/delete", params=None, data={"id": id}
         )
 
+    @destructive_operation
     def create_webhook(
         self, url: str | None = None, events: list | None = None
     ) -> dict[str, Any]:
@@ -201,12 +193,14 @@ class OwncastApi(BaseApiClient):
         """Get all access tokens"""
         return self._request("GET", "/admin/accesstokens", params=None, data=None)
 
+    @destructive_operation
     def delete_external_apiuser(self, token: str | None = None) -> dict[str, Any]:
         """Delete a single external API user"""
         return self._request(
             "POST", "/admin/accesstokens/delete", params=None, data={"token": token}
         )
 
+    @destructive_operation
     def create_external_apiuser(
         self, name: str | None = None, scopes: list | None = None
     ) -> dict[str, Any]:

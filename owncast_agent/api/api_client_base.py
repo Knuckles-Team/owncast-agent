@@ -22,14 +22,20 @@ class BaseApiClient:
         endpoint: str,
         data: dict[str, Any] | None = None,
         params: dict[str, Any] | None = None,
+        form: dict[str, str] | None = None,
     ) -> dict[str, Any]:
+        """Send one request: ``data`` as JSON, ``form`` as a form submission."""
         url = f"{self.base_url}{endpoint}"
+        headers = self.headers
+        if form is not None:
+            headers = {k: v for k, v in headers.items() if k.lower() != "content-type"}
         try:
             response = requests.request(
                 method,
                 url,
-                headers=self.headers,
+                headers=headers,
                 json=data,
+                data=form,
                 params=params,
                 timeout=30,
             )

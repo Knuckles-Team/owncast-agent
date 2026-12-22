@@ -19,6 +19,11 @@
     rdfs:label "Stream" ;
     rdfs:comment "An Owncast broadcast / live channel on one instance — its online state, title, and viewer counts (get_status / status_admin)." .
 
+:WebConfig a owl:Class ;
+    rdfs:subClassOf core:ConfigurationItem ;
+    rdfs:label "Web Config" ;
+    rdfs:comment "The public configuration of one Owncast instance: its name, summary, appearance and the features a viewer can use (get_web_config)." .
+
 # --- links (owl:ObjectProperty) ---
 
 :onStream a owl:ObjectProperty ;

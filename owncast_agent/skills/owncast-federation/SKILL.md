@@ -33,8 +33,8 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 2. `owncast_get_followers` (`limit`, `offset`) - Get followers.
 3. `owncast_get_followers_admin` (`limit`, `offset`) - Get followers admin.
 4. `owncast_get_pending_follow_requests` (no parameters) - Get pending follow requests.
-5. `owncast_approve_follower` (`actor_iri`, `approved`) - Run approve follower.
-6. `owncast_remote_follow` (`account`) - Run remote follow.
+5. `owncast_approve_follower` (`confirm`, `actor_iri`, `approved`) - Run approve follower. (destructive: ask the operator first)
+6. `owncast_remote_follow` (`confirm`, `account`) - Run remote follow. (destructive: ask the operator first)
 
 ### `owncast-inspect-federated-message`
 
@@ -42,17 +42,17 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 
 ### `owncast-manage-fediverse-auth`
 
-1. `owncast_register_fediverse_otprequest` (`access_token`, `account`) - Register fediverse otprequest.
-2. `owncast_verify_fediverse_otprequest` (`code`) - Verify fediverse otprequest.
+1. `owncast_register_fediverse_otprequest` (`confirm`, `access_token`, `account`) - Register fediverse otprequest. (destructive: ask the operator first)
+2. `owncast_verify_fediverse_otprequest` (`confirm`, `code`) - Verify fediverse otprequest. (destructive: ask the operator first)
 
 ### `owncast-manage-federation-settings`
 
-1. `owncast_set_federation_activity_private` (`body`) - Set federation activity private.
-2. `owncast_set_federation_block_domains` (`body`) - Set federation block domains.
-3. `owncast_set_federation_enabled` (`body`) - Set federation enabled.
-4. `owncast_set_federation_go_live_message` (`body`) - Set federation go live message.
-5. `owncast_set_federation_show_engagement` (`body`) - Set federation show engagement.
-6. `owncast_set_federation_username` (`body`) - Set federation username.
+1. `owncast_set_federation_activity_private` (`confirm`, `body`) - Set federation activity private. (destructive: ask the operator first)
+2. `owncast_set_federation_block_domains` (`confirm`, `body`) - Set federation block domains. (destructive: ask the operator first)
+3. `owncast_set_federation_enabled` (`confirm`, `body`) - Set federation enabled. (destructive: ask the operator first)
+4. `owncast_set_federation_go_live_message` (`confirm`, `body`) - Set federation go live message. (destructive: ask the operator first)
+5. `owncast_set_federation_show_engagement` (`confirm`, `body`) - Set federation show engagement. (destructive: ask the operator first)
+6. `owncast_set_federation_username` (`confirm`, `body`) - Set federation username. (destructive: ask the operator first)
 
 ## Guardrails
 

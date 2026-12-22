@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+This version needs Owncast 0.3.0 or later for the favicon, for disconnecting the stream and for resetting the directory registration.
+
+### Changed
+- Every tool that changes something on the server is now served destructive and refuses a call without `confirm`. Before, most of them ran at once (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R023).
+- `owncast_get_server_config` no longer serves the admin password, the stream keys, the S3 credentials and the Discord webhook. It says whether each is set (`adminPasswordSet`, `streamKeyCount`, `credentialsSet`, `webhookSet`). `owncast_get_web_config` serves named fields only (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R024).
+- Every prompt names the tools that wait for approval (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R018).
+
+### Fixed
+- `owncast_set_favicon` sent no image. It now requires `favicon`, a PNG or ICO data URI, and refuses with `SERVER_TOO_OLD` on a server before 0.3.0 (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R022).
+- `owncast_handle_indie_auth_endpoint_post` sent an empty form. It now requires `code`, `redirect_uri`, `client_id` and `code_verifier` (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R022).
+- `owncast_disconnect_inbound_connection` and `owncast_reset_ypregistration` send `POST`. They sent `GET`, which Owncast 0.3.0 refuses (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R023).
+
+### Removed
+- `owncast_post_prometheus_api`, `owncast_put_prometheus_api` and `owncast_delete_prometheus_api`. The server answers every method on that address with the same metrics page and changes nothing. Use `owncast_get_prometheus_api` (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R021).
+
 ## [2.3.12] - 2026-12-03
 
 ### Added
