@@ -9,58 +9,13 @@ from scion_sdk.surface_contracts import (
     ToolUseContract,
 )
 
-#: The effect of the tools whose request does not say it: a read whose name holds
-#: a write word, and the write that stays in the knowledge graph.
+#: The effect of the tool whose request does not say it: the write that stays in
+#: the knowledge graph.
 EFFECTS = {
-    "owncast_auto_update_options": "read",
     "owncast_ingest_telemetry": "write",
 }
 
 CONTRACTS = (
-    ToolUseContract(
-        "owncast-manage-maintenance",
-        (
-            ToolStep(
-                "owncast_auto_update_force_quit",
-                params=("confirm",),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                "owncast_auto_update_options",
-                params=(),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                "owncast_auto_update_start",
-                params=("confirm",),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-        ),
-    ),
     ToolUseContract(
         "owncast-manage-broadcast",
         (
@@ -1951,19 +1906,6 @@ CONTRACTS = (
 
 LINKS = (
     SurfaceLink(
-        "owncast-manage-maintenance",
-        tools=(
-            "owncast_auto_update_force_quit",
-            "owncast_auto_update_options",
-            "owncast_auto_update_start",
-        ),
-        prompts=(
-            "owncast-stream-operator",
-            "streaming_specialist",
-        ),
-        skills=("owncast-stream-health",),
-    ),
-    SurfaceLink(
         "owncast-manage-broadcast",
         tools=(
             "owncast_disconnect_inbound_connection",
@@ -2430,7 +2372,6 @@ ROLES = (
             "owncast-inspect-viewers",
             "owncast-manage-broadcast",
             "owncast-manage-diagnostics",
-            "owncast-manage-maintenance",
             "owncast-manage-playback",
             "owncast-manage-telemetry",
         ),

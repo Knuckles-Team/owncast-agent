@@ -28,12 +28,6 @@ Use the typed tools of the `owncast-agent` connector: one tool per upstream API 
 
 Each workflow is a tool-use contract in the connector ontology. Run the steps in order; read before you write.
 
-### `owncast-manage-maintenance`
-
-1. `owncast_auto_update_force_quit` (`confirm`) - Run auto update force quit. (destructive: ask the operator first)
-2. `owncast_auto_update_options` (no parameters) - Run auto update options.
-3. `owncast_auto_update_start` (`confirm`) - Run auto update start. (destructive: ask the operator first)
-
 ### `owncast-manage-broadcast`
 
 1. `owncast_get_status` (no parameters) - Get status.
@@ -79,7 +73,7 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 ## Steps
 
 1. Read the current state with `owncast_get_status` and verify the online flag, title and viewer count are shown.
-2. Name the exact change to the person and verify explicit approval for `owncast_set_stream_title` when it is a forced auto-update or a directory registration reset.
+2. Name the exact change to the person and verify explicit approval for `owncast_set_stream_title` when it is a directory registration reset.
 3. Apply the change with `owncast_set_stream_title` and verify the response reports success.
 4. Read the state back with `owncast_get_status` and verify the title holds the new value.
 

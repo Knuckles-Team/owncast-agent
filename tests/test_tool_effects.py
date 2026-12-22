@@ -29,10 +29,7 @@ def test_every_tool_is_a_read_or_a_confirmed_change() -> None:
     assert served.pop(OWN_GRAPH) == (False, False, False)
     assert set(served.values()) == {(True, False, False), (False, True, True)}
     reads = {name for name, promise in served.items() if promise[0]}
-    assert "owncast_auto_update_options" in reads
     assert not reads & {
-        "owncast_auto_update_start",
-        "owncast_auto_update_force_quit",
         "owncast_disconnect_inbound_connection",
         "owncast_reset_ypregistration",
         "owncast_set_stream_title",

@@ -67,9 +67,6 @@ This table is auto-generated from the live server — do not edit by hand.
 | MCP Tool | Toggle Env Var | Description |
 |----------|----------------|-------------|
 | `owncast_approve_follower` | `OWNCAST_APITOOL` | Set the following state of a follower or follow request |
-| `owncast_auto_update_force_quit` | `OWNCAST_APITOOL` | Force quit the server and restart it |
-| `owncast_auto_update_options` | `OWNCAST_APITOOL` | Return the auto-update features that are supported for this instance |
-| `owncast_auto_update_start` | `OWNCAST_APITOOL` | Begin the auto-update |
 | `owncast_ban_ipaddress` | `OWNCAST_APITOOL` | Ban an IP address |
 | `owncast_create_external_apiuser` | `OWNCAST_APITOOL` | Create a single access token |
 | `owncast_create_webhook` | `OWNCAST_APITOOL` | Create a single webhook |
