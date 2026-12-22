@@ -9,13 +9,20 @@ from scion_sdk.surface_contracts import (
     ToolUseContract,
 )
 
+#: The effect of the tools whose request does not say it: a read whose name holds
+#: a write word, and the write that stays in the knowledge graph.
+EFFECTS = {
+    "owncast_auto_update_options": "read",
+    "owncast_ingest_telemetry": "write",
+}
+
 CONTRACTS = (
     ToolUseContract(
         "owncast-manage-maintenance",
         (
             ToolStep(
                 "owncast_auto_update_force_quit",
-                params=(),
+                params=("confirm",),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -41,7 +48,7 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_auto_update_start",
-                params=(),
+                params=("confirm",),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -92,7 +99,7 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_disconnect_inbound_connection",
-                params=(),
+                params=("confirm",),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -105,7 +112,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_stream_title",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -215,7 +225,7 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_reset_ypregistration",
-                params=(),
+                params=("confirm",),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -259,7 +269,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_report_playback_metrics",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -272,7 +285,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_stream_output_variants",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -322,7 +338,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_ban_ipaddress",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -335,7 +354,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_unban_ipaddress",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -365,6 +387,7 @@ CONTRACTS = (
             ToolStep(
                 "owncast_upload_custom_emoji",
                 params=(
+                    "confirm",
                     "data",
                     "name",
                 ),
@@ -438,7 +461,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_send_chat_action",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -451,7 +477,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_send_federated_message",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -464,7 +493,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_send_integration_chat_message",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -477,7 +509,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_send_system_message",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -493,6 +528,7 @@ CONTRACTS = (
                 params=(
                     "body",
                     "client_id",
+                    "confirm",
                 ),
                 result=("result",),
                 refusals=(
@@ -506,7 +542,7 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_send_user_message",
-                params=(),
+                params=("confirm",),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -519,7 +555,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_external_update_message_visibility",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -535,6 +574,7 @@ CONTRACTS = (
                 params=(
                     "access_token",
                     "body",
+                    "confirm",
                 ),
                 result=("result",),
                 refusals=(
@@ -548,7 +588,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_update_message_visibility_admin",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -636,6 +679,7 @@ CONTRACTS = (
             ToolStep(
                 "owncast_register_anonymous_chat_user",
                 params=(
+                    "confirm",
                     "display_name",
                     "x_forwarded_user",
                 ),
@@ -651,7 +695,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_enable_established_chat_user_mode",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -664,7 +711,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_forbidden_username_list",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -677,7 +727,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_suggested_username_list",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -692,6 +745,7 @@ CONTRACTS = (
                 "owncast_update_user_enabled",
                 params=(
                     "access_token",
+                    "confirm",
                     "enabled",
                     "user_id",
                 ),
@@ -708,6 +762,7 @@ CONTRACTS = (
             ToolStep(
                 "owncast_update_user_enabled_admin",
                 params=(
+                    "confirm",
                     "enabled",
                     "user_id",
                 ),
@@ -724,6 +779,7 @@ CONTRACTS = (
             ToolStep(
                 "owncast_update_user_moderator",
                 params=(
+                    "confirm",
                     "is_moderator",
                     "user_id",
                 ),
@@ -747,6 +803,7 @@ CONTRACTS = (
                 params=(
                     "access_token",
                     "channel",
+                    "confirm",
                     "destination",
                 ),
                 result=("result",),
@@ -766,7 +823,10 @@ CONTRACTS = (
         (
             ToolStep(
                 "owncast_set_chat_disabled",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -779,7 +839,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_chat_join_messages_enabled",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -792,7 +855,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_chat_require_authentication",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -805,7 +871,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_chat_slur_filter_enabled",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -818,7 +887,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_chat_spam_protection_enabled",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -889,6 +961,7 @@ CONTRACTS = (
                 params=(
                     "actor_iri",
                     "approved",
+                    "confirm",
                 ),
                 result=("result",),
                 refusals=(
@@ -902,7 +975,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_remote_follow",
-                params=("account",),
+                params=(
+                    "account",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -942,6 +1018,7 @@ CONTRACTS = (
                 params=(
                     "access_token",
                     "account",
+                    "confirm",
                 ),
                 result=("result",),
                 refusals=(
@@ -955,7 +1032,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_verify_fediverse_otprequest",
-                params=("code",),
+                params=(
+                    "code",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -973,7 +1053,10 @@ CONTRACTS = (
         (
             ToolStep(
                 "owncast_set_federation_activity_private",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -986,7 +1069,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_federation_block_domains",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -999,7 +1085,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_federation_enabled",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1012,7 +1101,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_federation_go_live_message",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1025,7 +1117,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_federation_show_engagement",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1038,7 +1133,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_federation_username",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1068,6 +1166,7 @@ CONTRACTS = (
             ToolStep(
                 "owncast_create_external_apiuser",
                 params=(
+                    "confirm",
                     "name",
                     "scopes",
                 ),
@@ -1120,6 +1219,7 @@ CONTRACTS = (
             ToolStep(
                 "owncast_create_webhook",
                 params=(
+                    "confirm",
                     "events",
                     "url",
                 ),
@@ -1169,49 +1269,6 @@ CONTRACTS = (
                     Refusal("NOT_FOUND", "the requested record does not exist"),
                 ),
             ),
-            ToolStep(
-                "owncast_post_prometheus_api",
-                params=(),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                "owncast_put_prometheus_api",
-                params=(),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                ),
-            ),
-            ToolStep(
-                "owncast_delete_prometheus_api",
-                params=("confirm",),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        "ACCESS_DENIED", "the credential lacks access to the operation"
-                    ),
-                    Refusal(
-                        "INVALID_ARGUMENT", "the upstream system rejects the input"
-                    ),
-                    Refusal(
-                        "CONFIRMATION_REQUIRED",
-                        "the caller has not confirmed the destructive call",
-                    ),
-                ),
-            ),
         ),
     ),
     ToolUseContract(
@@ -1230,7 +1287,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_external_set_stream_title",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1251,6 +1311,7 @@ CONTRACTS = (
                 params=(
                     "access_token",
                     "auth_host",
+                    "confirm",
                 ),
                 result=("result",),
                 refusals=(
@@ -1282,7 +1343,13 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_handle_indie_auth_endpoint_post",
-                params=(),
+                params=(
+                    "client_id",
+                    "code",
+                    "code_verifier",
+                    "confirm",
+                    "redirect_uri",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1351,7 +1418,10 @@ CONTRACTS = (
         (
             ToolStep(
                 "owncast_set_custom_color_variable_values",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1364,7 +1434,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_custom_javascript",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1377,7 +1450,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_custom_offline_message",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1390,7 +1466,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_custom_styles",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1403,7 +1482,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_external_actions",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1416,7 +1498,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_extra_page_content",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1429,9 +1514,13 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_favicon",
-                params=(),
+                params=(
+                    "confirm",
+                    "favicon",
+                ),
                 result=("result",),
                 refusals=(
+                    Refusal("SERVER_TOO_OLD", "the server is older than Owncast 0.3.0"),
                     Refusal(
                         "ACCESS_DENIED", "the credential lacks access to the operation"
                     ),
@@ -1442,7 +1531,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_logo",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1477,7 +1569,10 @@ CONTRACTS = (
         (
             ToolStep(
                 "owncast_set_admin_password",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1490,7 +1585,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_directory_enabled",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1503,7 +1601,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_disable_search_indexing",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1516,7 +1617,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_hide_viewer_count",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1529,7 +1633,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_nsfw",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1542,7 +1649,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_server_name",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1555,7 +1665,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_server_summary",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1568,7 +1681,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_server_url",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1581,7 +1697,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_server_welcome_message",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1594,7 +1713,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_social_handles",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1612,7 +1734,10 @@ CONTRACTS = (
         (
             ToolStep(
                 "owncast_set_browser_notification_configuration",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1625,7 +1750,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_discord_notification_configuration",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1643,7 +1771,10 @@ CONTRACTS = (
         (
             ToolStep(
                 "owncast_set_ffmpeg_path",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1656,7 +1787,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_rtmpserver_port",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1669,7 +1803,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_s3_configuration",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1682,7 +1819,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_socket_host_override",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1695,7 +1835,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_stream_keys",
-                params=("value",),
+                params=(
+                    "confirm",
+                    "value",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1708,7 +1851,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_stream_latency_level",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1721,7 +1867,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_tags",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1734,7 +1883,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_video_codec",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1747,7 +1899,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_video_serving_endpoint",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1760,7 +1915,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_web_server_ip",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -1773,7 +1931,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "owncast_set_web_server_port",
-                params=("body",),
+                params=(
+                    "body",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -2060,12 +2221,7 @@ LINKS = (
     ),
     SurfaceLink(
         "owncast-manage-prometheus",
-        tools=(
-            "owncast_delete_prometheus_api",
-            "owncast_get_prometheus_api",
-            "owncast_post_prometheus_api",
-            "owncast_put_prometheus_api",
-        ),
+        tools=("owncast_get_prometheus_api",),
         prompts=(
             "owncast-site-administrator",
             "streaming_specialist",

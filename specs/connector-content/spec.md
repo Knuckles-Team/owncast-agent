@@ -38,6 +38,11 @@ The fleet operator and the engine rely on this behaviour of `owncast-agent`: `py
 
 - **FR-001**: Default content. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Pack extends only the core ontology. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R003`.
+- **FR-003**: The metrics page is one read. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R021`.
+- **FR-004**: The favicon and the sign-in form carry the caller's values. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R022`.
+- **FR-005**: Every prompt names what waits for approval. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R018`.
+- **FR-006**: Every change on the server waits for confirmation. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R023`.
+- **FR-007**: The configuration reads serve no secret. Rows: `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R024`.
 
 ## Success Criteria
 
@@ -49,12 +54,21 @@ The fleet operator and the engine rely on this behaviour of `owncast-agent`: `py
 - The `owncast-agent` package keeps the entry point and module layout named in the rows.
 - The shared SDK supplies the transport, authentication, retry and certification helpers the rows reuse.
 
+## Overlap check
+
+The search `git grep -n -i prometheus -- specs` found no other row about the metrics page. `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R002` owns the one tool per operation rule; `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R021` owns this exception. The search `git grep -n -i -e favicon -e indieauth -- specs` found no other row about the two requests of `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R022`. The search `git grep -n -i -e destructive -e confirm -e serverconfig -- specs` found no other row about the effect of the tools or the content of the configuration reads. `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R005.2` plans to correct all request methods with a regenerated client; `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R023` corrects the two that Owncast 0.3.0 refuses.
+
 ## Traceability
 
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R003` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R021` | [plan.md](plan.md) | T008 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R022` | [plan.md](plan.md) | T009 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R018` | [plan.md](plan.md) | T010 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R023` | [plan.md](plan.md) | T011 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R024` | [plan.md](plan.md) | T012 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 

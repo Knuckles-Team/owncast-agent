@@ -31,13 +31,13 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 ### `owncast-manage-ban`
 
 1. `owncast_get_ipaddress_bans` (no parameters) - Get ipaddress bans.
-2. `owncast_ban_ipaddress` (`body`) - Run ban ipaddress.
-3. `owncast_unban_ipaddress` (`body`) - Run unban ipaddress.
+2. `owncast_ban_ipaddress` (`confirm`, `body`) - Run ban ipaddress. (destructive: ask the operator first)
+3. `owncast_unban_ipaddress` (`confirm`, `body`) - Run unban ipaddress. (destructive: ask the operator first)
 
 ### `owncast-manage-emoji`
 
 1. `owncast_get_custom_emoji_list` (no parameters) - Get custom emoji list.
-2. `owncast_upload_custom_emoji` (`data`, `name`) - Upload custom emoji.
+2. `owncast_upload_custom_emoji` (`confirm`, `data`, `name`) - Upload custom emoji. (destructive: ask the operator first)
 3. `owncast_delete_custom_emoji` (`confirm`, `name`) - Delete custom emoji. (destructive: ask the operator first)
 
 ### `owncast-manage-message`
@@ -45,15 +45,15 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 1. `owncast_external_get_chat_messages` (no parameters) - Run external get chat messages.
 2. `owncast_get_chat_messages` (`access_token`) - Get chat messages.
 3. `owncast_get_chat_messages_admin` (no parameters) - Get chat messages admin.
-4. `owncast_send_chat_action` (`body`) - Send chat action.
-5. `owncast_send_federated_message` (`body`) - Send federated message.
-6. `owncast_send_integration_chat_message` (`body`) - Send integration chat message.
-7. `owncast_send_system_message` (`body`) - Send system message.
-8. `owncast_send_system_message_to_connected_client` (`body`, `client_id`) - Send system message to connected client.
-9. `owncast_send_user_message` (no parameters) - Send user message.
-10. `owncast_external_update_message_visibility` (`body`) - Run external update message visibility.
-11. `owncast_update_message_visibility` (`access_token`, `body`) - Update message visibility.
-12. `owncast_update_message_visibility_admin` (`body`) - Update message visibility admin.
+4. `owncast_send_chat_action` (`confirm`, `body`) - Send chat action. (destructive: ask the operator first)
+5. `owncast_send_federated_message` (`confirm`, `body`) - Send federated message. (destructive: ask the operator first)
+6. `owncast_send_integration_chat_message` (`confirm`, `body`) - Send integration chat message. (destructive: ask the operator first)
+7. `owncast_send_system_message` (`confirm`, `body`) - Send system message. (destructive: ask the operator first)
+8. `owncast_send_system_message_to_connected_client` (`confirm`, `body`, `client_id`) - Send system message to connected client. (destructive: ask the operator first)
+9. `owncast_send_user_message` (`confirm`) - Send user message. (destructive: ask the operator first)
+10. `owncast_external_update_message_visibility` (`confirm`, `body`) - Run external update message visibility. (destructive: ask the operator first)
+11. `owncast_update_message_visibility` (`confirm`, `access_token`, `body`) - Update message visibility. (destructive: ask the operator first)
+12. `owncast_update_message_visibility_admin` (`confirm`, `body`) - Update message visibility admin. (destructive: ask the operator first)
 
 ### `owncast-manage-user`
 
@@ -63,25 +63,25 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 4. `owncast_get_disabled_users` (no parameters) - Get disabled users.
 5. `owncast_get_moderators` (no parameters) - Get moderators.
 6. `owncast_get_user_details` (`access_token`, `user_id`) - Get user details.
-7. `owncast_register_anonymous_chat_user` (`display_name`, `x_forwarded_user`) - Register anonymous chat user.
-8. `owncast_set_enable_established_chat_user_mode` (`body`) - Set enable established chat user mode.
-9. `owncast_set_forbidden_username_list` (`value`) - Set forbidden username list.
-10. `owncast_set_suggested_username_list` (`value`) - Set suggested username list.
-11. `owncast_update_user_enabled` (`access_token`, `enabled`, `user_id`) - Update user enabled.
-12. `owncast_update_user_enabled_admin` (`enabled`, `user_id`) - Update user enabled admin.
-13. `owncast_update_user_moderator` (`is_moderator`, `user_id`) - Update user moderator.
+7. `owncast_register_anonymous_chat_user` (`confirm`, `display_name`, `x_forwarded_user`) - Register anonymous chat user. (destructive: ask the operator first)
+8. `owncast_set_enable_established_chat_user_mode` (`confirm`, `body`) - Set enable established chat user mode. (destructive: ask the operator first)
+9. `owncast_set_forbidden_username_list` (`confirm`, `value`) - Set forbidden username list. (destructive: ask the operator first)
+10. `owncast_set_suggested_username_list` (`confirm`, `value`) - Set suggested username list. (destructive: ask the operator first)
+11. `owncast_update_user_enabled` (`confirm`, `access_token`, `enabled`, `user_id`) - Update user enabled. (destructive: ask the operator first)
+12. `owncast_update_user_enabled_admin` (`confirm`, `enabled`, `user_id`) - Update user enabled admin. (destructive: ask the operator first)
+13. `owncast_update_user_moderator` (`confirm`, `is_moderator`, `user_id`) - Update user moderator. (destructive: ask the operator first)
 
 ### `owncast-manage-notification`
 
-1. `owncast_register_for_live_notifications` (`access_token`, `channel`, `destination`) - Register for live notifications.
+1. `owncast_register_for_live_notifications` (`confirm`, `access_token`, `channel`, `destination`) - Register for live notifications. (destructive: ask the operator first)
 
 ### `owncast-manage-chat-settings`
 
-1. `owncast_set_chat_disabled` (`body`) - Set chat disabled.
-2. `owncast_set_chat_join_messages_enabled` (`body`) - Set chat join messages enabled.
-3. `owncast_set_chat_require_authentication` (`body`) - Set chat require authentication.
-4. `owncast_set_chat_slur_filter_enabled` (`body`) - Set chat slur filter enabled.
-5. `owncast_set_chat_spam_protection_enabled` (`body`) - Set chat spam protection enabled.
+1. `owncast_set_chat_disabled` (`confirm`, `body`) - Set chat disabled. (destructive: ask the operator first)
+2. `owncast_set_chat_join_messages_enabled` (`confirm`, `body`) - Set chat join messages enabled. (destructive: ask the operator first)
+3. `owncast_set_chat_require_authentication` (`confirm`, `body`) - Set chat require authentication. (destructive: ask the operator first)
+4. `owncast_set_chat_slur_filter_enabled` (`confirm`, `body`) - Set chat slur filter enabled. (destructive: ask the operator first)
+5. `owncast_set_chat_spam_protection_enabled` (`confirm`, `body`) - Set chat spam protection enabled. (destructive: ask the operator first)
 
 ## Guardrails
 

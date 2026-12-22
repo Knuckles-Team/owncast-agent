@@ -4,6 +4,7 @@ import warnings
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from fastmcp.utilities.logging import get_logger
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 # Filter RequestsDependencyWarning early to prevent log spam
@@ -32,6 +33,7 @@ from starlette.responses import JSONResponse
 
 from owncast_agent.api_client import OwncastApi
 from owncast_agent.auth import get_client
+from owncast_agent.tool_effects import align_served_tools
 
 __version__ = connector_version("owncast_agent")
 
@@ -49,7 +51,10 @@ def register_kg_tools(mcp: FastMCP):
     CONCEPT:AU-KG.ingest.enterprise-source-extractor.
     """
 
-    @mcp.tool(tags={"kg"})
+    @mcp.tool(
+        tags={"kg"},
+        annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False),
+    )
     async def owncast_ingest_telemetry(
         include: str = Field(
             default="status,viewers,viewers_over_time,hardware,followers,chat",
@@ -94,6 +99,7 @@ def register_server_surface(mcp: FastMCP) -> list[str]:
         service="owncast-agent",
         tools_module=sys.modules[__name__],
     )
+    align_served_tools(mcp)
 
     return registered_tags
 

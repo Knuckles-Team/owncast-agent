@@ -64,5 +64,7 @@ def test_history_survives_a_new_client_and_ignores_never_connected(
 
     assert [s["peak_viewers"] for s in history["sessions"]] == [4]
     other = OwncastApi("http://other.invalid", "t")
-    with patch.object(OwncastApi, "_request", return_value=_status(False, None, None, 0, 0)):
+    with patch.object(
+        OwncastApi, "_request", return_value=_status(False, None, None, 0, 0)
+    ):
         assert other.get_stream_history() == {"count": 0, "sessions": []}
