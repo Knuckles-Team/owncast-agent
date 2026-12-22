@@ -84,26 +84,6 @@ class OwncastApi(BaseApiClient):
         """Get warning/error logs"""
         return self._request("GET", "/admin/logs/warnings", params=None, data=None)
 
-    def auto_update_options(
-        self,
-    ) -> dict[str, Any]:
-        """Return the auto-update features that are supported for this instance"""
-        return self._request("GET", "/admin/update/options", params=None, data=None)
-
-    @destructive_operation
-    def auto_update_start(
-        self,
-    ) -> dict[str, Any]:
-        """Begin the auto-update"""
-        return self._request("GET", "/admin/update/start", params=None, data=None)
-
-    @destructive_operation
-    def auto_update_force_quit(
-        self,
-    ) -> dict[str, Any]:
-        """Force quit the server and restart it"""
-        return self._request("GET", "/admin/update/forcequit", params=None, data=None)
-
     def get_video_playback_metrics(
         self,
     ) -> dict[str, Any]:

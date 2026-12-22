@@ -7,11 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-22
+
 This version needs Owncast 0.3.0 or later for the favicon, for disconnecting the stream and for resetting the directory registration.
 
 ### Changed
 - Every tool that changes something on the server is now served destructive and refuses a call without `confirm`. Before, most of them ran at once (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R023).
-- `owncast_get_server_config` no longer serves the admin password, the stream keys, the S3 credentials and the Discord webhook. It says whether each is set (`adminPasswordSet`, `streamKeyCount`, `credentialsSet`, `webhookSet`). `owncast_get_web_config` serves named fields only (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R024).
+- `owncast_get_server_config` serves named fields only. For each secret of the server it says only whether it is set (`adminPasswordSet`, `streamKeyCount`, `credentialsSet`, `webhookSet`). `owncast_get_web_config` serves named fields only too (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R024).
 - Every prompt names the tools that wait for approval (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R018).
 
 ### Fixed
@@ -20,6 +22,7 @@ This version needs Owncast 0.3.0 or later for the favicon, for disconnecting the
 - `owncast_disconnect_inbound_connection` and `owncast_reset_ypregistration` send `POST`. They sent `GET`, which Owncast 0.3.0 refuses (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R023).
 
 ### Removed
+- `owncast_auto_update_options`, `owncast_auto_update_start` and `owncast_auto_update_force_quit`, with the workflow `owncast-manage-maintenance`. This connector supports the current Owncast server, which has no self-update (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R023).
 - `owncast_post_prometheus_api`, `owncast_put_prometheus_api` and `owncast_delete_prometheus_api`. The server answers every method on that address with the same metrics page and changes nothing. Use `owncast_get_prometheus_api` (CONN-OWNCAST-AGENT-CONNECTOR-CONTENT-R021).
 
 ## [2.3.12] - 2026-12-03

@@ -18,8 +18,6 @@ MARK = "Changes and approval:"
 #: so the caller's approval rules apply.
 DECLARED_GATED = (
     "owncast_approve_follower",
-    "owncast_auto_update_force_quit",
-    "owncast_auto_update_start",
     "owncast_ban_ipaddress",
     "owncast_create_external_apiuser",
     "owncast_create_webhook",
